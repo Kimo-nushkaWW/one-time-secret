@@ -1,0 +1,7 @@
+env: "local"
+storage_path: "./storage/storage.db"
+http_server:
+  address: "localhost:8082"
+  read_timeout: 5s
+  idle_timeout: 60s
+  write_timeout: 10s
