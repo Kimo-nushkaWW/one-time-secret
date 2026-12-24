@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"one-time-secret/internal/config"
+	"one-time-secret/internal/handler"
 	"os"
 )
 
@@ -22,6 +23,9 @@ func main() {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok"))
 	})
+
+	mux.HandleFunc("GET /secret/{id}", handler.GetSecret)
+	mux.HandleFunc("POST /secret", handler.CreateSecret)
 
 	srv := &http.Server{
 		Addr: cfg.Address,
